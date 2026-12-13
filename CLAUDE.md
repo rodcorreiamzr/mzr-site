@@ -44,7 +44,7 @@ scripts/
 
 ## Agentes de IA (llms.txt, Markdown, JSON-LD)
 Medido pelo Is Agentic (isagentic.com). Verificação ponta a ponta: `npm run check:agentes` (site no ar) e `npm run test:agentes` (unitário, sem rede).
-- **`middleware.js`** (raiz, Vercel Routing Middleware): `Accept: text/markdown` → devolve `<caminho>.md` gerado no build (Home = `/index.md`) com `Vary: Accept`; URL inexistente → `/404.md` com status 404; página sem `.md` → HTML normal. Navegador nunca passa por ele. Os 4 redirects do `vercel.json` estão listados lá para não serem tocados — **ao criar redirect novo, adicionar em `REDIRECTS`**.
+- **`middleware.js`** (raiz, Vercel Routing Middleware): `Accept: text/markdown` → devolve `<caminho>.md` gerado no build (Home = `/index.md`) com `Vary: Accept`; URL inexistente → `/404.md` com status 404; página sem `.md` → HTML normal. Navegador nunca passa por ele. Os redirects do `vercel.json` estão listados lá para não serem tocados — **ao criar redirect novo, adicionar em `REDIRECTS`**.
 - **Gerados no build** (`src/pages/*.md.ts`, `llms.txt.ts`): `/index.md`, `/publicacoes.md`, `/publicacoes/<slug>.md` (Portable Text → Markdown em `src/lib/markdown.ts`), `/llms.txt`, `/404.md`. Publicar no Sanity já atualiza tudo.
 - **`src/lib/agentes.ts`**: dados institucionais, JSON-LD (Home = `FinancialService`, publicação = `Article`), texto do llms.txt e **cópia da copy da Home** — mudou texto da Home, atualizar aqui também.
 - Sem e-mail no JSON-LD/llms.txt (decisão: contato pelo formulário). Não há revisão de compliance: textos para agentes só repetem fatos já publicados + aviso padrão (`AVISO`).

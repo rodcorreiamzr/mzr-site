@@ -21,6 +21,11 @@
       "statusCode": 302
     },
     {
+      "source": "/vagas",
+      "destination": "https://app.walljobs.com.br/empresas/ver/mmzr-family-office-mmzr-gestora-de-recursos",
+      "statusCode": 302
+    },
+    {
       "source": "/linkedin",
       "destination": "https://www.linkedin.com/company/mzrfo",
       "statusCode": 302
